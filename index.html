@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>!</title>
+    <style>
+        :root{--bg:#0f1724;--accent:#ef4444;--accent-2:#ff7b7b;--muted:#98a2b3}
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:linear-gradient(180deg,var(--bg),#071127);
+            color:#fff;
+        }
+        .wrap{text-align:center;padding:2rem}
+        .mark{
+            width:160px;height:160px;border-radius:50%;
+            display:inline-grid;place-items:center;
+            font-size:96px;font-weight:700;
+            background:radial-gradient(circle at 30% 20%,var(--accent-2),var(--accent));
+            box-shadow:0 10px 30px rgba(0,0,0,.45),0 6px 18px rgba(239,68,68,.15);
+            transition:transform .25s ease, box-shadow .25s ease;
+            user-select:none;
+        }
+        .mark.highlight{
+            transform:translateY(-6px) scale(1.08);
+            box-shadow:0 20px 45px rgba(239,68,68,.28),0 10px 30px rgba(0,0,0,.35);
+        }
+        p{margin:.75rem 0 0;color:var(--muted)}
+        .hint{font-size:.95rem}
+        .kbd{
+            display:inline-block;margin-left:.5rem;padding:.15rem .5rem;border-radius:6px;
+            background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.04);font-weight:600;color:#fff;
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap" role="main">
+        <div class="mark" id="mark">!</div>
+        <p class="hint">Press <span class="kbd">Space</span> to toggle highlight</p>
+    </main>
+
+    <script>
+        const mark = document.getElementById('mark');
+        // Toggle highlight on click or Space key
+        mark.addEventListener('click', ()=> mark.classList.toggle('highlight'));
+        document.addEventListener('keydown', e=>{
+            if (e.code === 'Space') {
+                e.preventDefault();
+                mark.classList.toggle('highlight');
+            }
+        });
+    </script>
+</body>
+</html>
